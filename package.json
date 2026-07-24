@@ -1,0 +1,41 @@
+{
+  "name": "@emeli/sanitize",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Email-HTML sanitizer and URL policy for Emeli-mail (allowlist, remote-content gate)",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "test:unit": "bun test src/lib",
+    "test:dom": "wtr",
+    "test": "bun run test:unit && bun run test:dom",
+    "lint": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/igor-ganov/emeli-mail-sanitize.git"
+  },
+  "keywords": ["email", "html", "sanitizer", "security", "emeli"],
+  "author": "igor-ganov",
+  "license": "MIT",
+  "devDependencies": {
+    "@open-wc/testing": "^4.0.0",
+    "@types/bun": "^1.2.0",
+    "@web/dev-server-esbuild": "^1.0.2",
+    "@web/test-runner": "^0.18.0",
+    "@web/test-runner-playwright": "^0.11.0",
+    "typescript": "^5.9.3"
+  }
+}
